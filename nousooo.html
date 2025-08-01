@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Amor - Site de Namorados</title>
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #ff8e8e;
+            --dark-color: #282c34;
+            --darker-color: #1e2128;
+            --light-color: #f8f9fa;
+            --gray-color: #6c757d;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho Dinâmico */
+        header {
+            background: linear-gradient(135deg, var(--darker-color), var(--dark-color));
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 1rem 0;
+            background: rgba(30, 33, 40, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--light-color);
+            margin-left: 0.5rem;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--light-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/04144a5f-e013-40d0-aa0b-a6cf08b1bf75.png') no-repeat center center/cover;
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        /* Music Player */
+        .music-player {
+            background-color: var(--darker-color);
+            padding: 3rem 0;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--gray-color);
+        }
+
+        .player-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .song-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .song-info img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .song-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .song-details p {
+            color: var(--gray-color);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .controls button {
+            background: none;
+            border: none;
+            color: var(--light-color);
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .controls button:hover {
+            color: var(--primary-color);
+        }
+
+        .controls .play-btn {
+            background-color: var(--primary-color);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+        }
+
+        .controls .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-top: 1.5rem;
+            cursor: pointer;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 3px;
+            width: 0%;
+        }
+
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+
+        /* Carrossel Otimizado */
+        .carousel-section {
+            padding: 5rem 0;
+            background-color: var(--dark-color);
+        }
+
+        .carousel {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .carousel-caption h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .carousel-controls button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .carousel-controls button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.5);
+            margin: 0 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel-indicators button.active {
+            background-color: var(--primary-color);
+        }
+
+        /* Polaroid Gallery */
+        .polaroid-section {
+            padding: 5rem 0;
+            background-color: var(--darker-color);
+        }
+
+        .polaroid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .polaroid-item {
+            background-color: white;
+            padding: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: rotate(-2deg);
+            transition: var(--transition);
+        }
+
+        .polaroid-item:nth-child(2n) {
+            transform: rotate(2deg);
+        }
+
+        .polaroid-item:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .polaroid-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border: 1px solid #eee;
+        }
+
+        .polaroid-caption {
+            margin-top: 1rem;
+            color: var(--dark-color);
+            font-family: 'Indie Flower', cursive;
+            text-align: center;
+        }
+
+        /* Video Selection */
+        .video-section {
+            padding: 5rem 0;
+            background-color: var(--dark-color);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background-color: var(--darker-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 3rem;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .video-card:hover .play-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .video-info {
+            padding: 1rem;
+        }
+
+        .video-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .video-info p {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 0;
+            background-color: var(--darker-color);
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: white;
+            border: 4px solid var(--primary-color);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::after {
+            right: -12px;
+        }
+
+        .right::after {
+            left: -12px;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: var(--dark-color);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-image {
+            margin-top: 1rem;
+        }
+
+        .timeline-image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        /* Favorite Movies & Books */
+        .favorites-section {
+            padding: 5rem 0;
+            background-color: var(--dark-color);
+        }
+
+        .favorites-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--light-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            border-bottom-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .movies-grid, .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .movie-card, .book-card {
+            background-color: var(--darker-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .movie-card:hover, .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .movie-poster, .book-cover {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .movie-poster img, .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .movie-card:hover .movie-poster img, .book-card:hover .book-cover img {
+            transform: scale(1.05);
+        }
+
+        .movie-info, .book-info {
+            padding: 1rem;
+        }
+
+        .movie-info h3, .book-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .movie-info p, .book-info p {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+
+        /* Optimized Loop Video Section */
+        .loop-videos-section {
+            padding: 5rem 0;
+            background-color: var(--darker-color);
+        }
+
+        .video-loop-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .video-loop-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .video-loop-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-loop-item video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .video-overlay h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .video-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--darker-color);
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .footer-links a {
+            color: var(--light-color);
+            margin: 0 1rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-icons {
+            margin: 1.5rem 0;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin: 0 0.5rem;
+            line-height: 40px;
+            color: var(--light-color);
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 25px;
+            }
+            
+            .left::after, .right::after {
+                left: 25px;
+            }
+            
+            .right {
+                left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--darker-color);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                transition: var(--transition);
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav ul li {
+                margin: 1rem 0;
+            }
+            
+            .hamburger {
+                display: block;
+                font-size: 1.8rem;
+            }
+            
+            .carousel-item img {
+                height: 400px;
+            }
+            
+            .polaroid-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .carousel-item img {
+                height: 300px;
+            }
+            
+            .controls button {
+                margin: 0 0.5rem;
+            }
+            
+            .controls .play-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .song-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .song-info img {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho Dinâmico -->
+    <header id="header">
+        <div class="header-container">
+            <div class="logo">
+                <span>Nós Dois</span>
+            </div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#music">Músicas</a></li>
+                    <li><a href="#gallery">Galeria</a></li>
+                    <li><a href="#videos">Vídeos</a></li>
+                    <li><a href="#timeline">Linha do Tempo</a></li>
+                    <li><a href="#favorites">Favoritos</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    ☰
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Nosso Amor</h1>
+            <p>Um site dedicado a guardar todas as nossas memórias especiais juntos.</p>
+            <a href="#music" class="btn">Começar a Jornada</a>
+        </div>
+    </section>
+
+    <!-- Music Player Section -->
+    <section class="music-player" id="music">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>Nossas Músicas</h2>
+                <p>As trilhas sonoras dos melhores momentos da nossa história</p>
+            </div>
+            
+            <div class="player-container">
+                <div class="song-info">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0dcb1a49-b8bf-4b9f-afb9-57def7b9793e.png" alt="Capa do álbum com foto de nós dois abraçados na praia ao pôr do sol">
+                    <div class="song-details">
+                        <h3>Música do Nosso Amor</h3>
+                        <p>Artista Favorito</p>
+                    </div>
+                </div>
+                
+                <audio id="audio-player" src="t2t2.mp3"></audio>
+                
+                <div class="progress-container" id="progress-container">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="time-info">
+                    <span id="current-time">0:00</span>
+                    <span id="duration">3:30</span>
+                </div>
+                
+                <div class="controls">
+                    <button id="prev-btn">⏮</button>
+                    <button class="play-btn" id="play-btn">▶</button>
+                    <button id="next-btn">⏭</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrossel Section -->
+    <section class="carousel-section" id="gallery">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>Nossos Momentos</h2>
+                <p>Lembranças que guardaremos para sempre em nossos corações</p>
+            </div>
+            
+            <div class="carousel">
+                <div class="carousel-inner" id="carousel-inner">
+                    <div class="carousel-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/944320c9-2a2e-483a-9eaf-65635a775435.png" alt="Nós dois sorrindo em um piquenique no parque com cesta de frutas e vinho entre nós">
+                        <div class="carousel-caption">
+                            <h3>Nosso Primeiro Piquenique</h3>
+                            <p>Um dia especial na primavera</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fb9b80c1-bb0d-4670-8069-27738f3800bb.png" alt="Casal caminhando na praia de mãos dadas com pés na água ao pôr do sol">
+                        <div class="carousel-caption">
+                            <h3>Fim de Tarde na Praia</h3>
+                            <p>O som do mar e nossa risada</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b0f028b1-3c85-42e3-b468-398696d7a544.png" alt="Selfie do casal usando chapéus engraçados em montanha-russa">
+                        <div class="carousel-caption">
+                            <h3>Dia de Diversão</h3>
+                            <p>Rindo muito no parque de diversões</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1e65cfed-573e-4d1b-a79f-825651fbdab5.png" alt="Casal jantando em restaurante elegante com velas e taças de vinho">
+                        <div class="carousel-caption">
+                            <h3>Jantar Especial</h3>
+                            <p>Celebrando nosso aniversário de namoro</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/65c2b918-dcfc-4b14-bb1a-8490a2431f42.png" alt="Casal com rostos pintados em festival de verão">
+                        <div class="carousel-caption">
+                            <h3>Festival de Verão</h3>
+                            <p>Um dia cheio de cores e alegria</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/80752eeb-af25-420d-aaf2-e1f9339a029c.png" alt="Casal abraçado fazendo boneco de neve em dia de inverno">
+                        <div class="carousel-caption">
+                            <h3>Inverno Juntos</h3>
+                            <p>Nosso primeiro encontro na neve</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-controls">
+                    <button id="prev-carousel-btn">❮</button>
+                    <button id="next-carousel-btn">❯</button>
+                </div>
+                
+                <div class="carousel-indicators" id="carousel-indicators">
+                    <!-- Os indicadores serão adicionados pelo JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Polaroid Gallery Section -->
+    <section class="polaroid-section">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>Memórias em Polaroid</h2>
+                <p>Fotos espontâneas que capturam nossa essência</p>
+            </div>
+            
+            <div class="polaroid-grid">
+                <div class="polaroid-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/def3adb2-7b10-41d7-8eb8-c529235a05c7.png" alt="Eu fazendo careta para a câmera enquanto você ri ao fundo em um café">
+                    <div class="polaroid-caption">Domingo de manhã no café</div>
+                </div>
+                <div class="polaroid-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7b0ce2d2-2fdd-4ef5-8d96-fbc87b4c5009.png" alt="Você fingindo ler um livro enquanto eu olho por cima do ombro sorridente">
+                    <div class="polaroid-caption">Biblioteca da faculdade</div>
+                </div>
+                <div class="polaroid-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/efe9902d-3de2-4a6e-ae02-35f9dc295ee0.png" alt="Nossas mãos entrelaçadas com um bracelete de praia em cada pulso">
+                    <div class="polaroid-caption">Primeira viagem juntos</div>
+                </div>
+                <div class="polaroid-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d75861f8-898a-40ce-bc0b-fd36f9cef2f0.png" alt="Eu tentando assar um bolo com farinha no rosto e você rindo">
+                    <div class="polaroid-caption">Primeira tentativa de cozinhar juntos</div>
+                </div>
+                <div class="polaroid-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1557c7c3-43c5-402a-ad43-460ba3e3b688.png" alt="Você dormindo no sofá com nosso gato em cima e eu tirando a foto sorrateiramente">
+                    <div class="polaroid-caption">Soneca de domingo</div>
+                </div>
+                <div class="polaroid-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/de48a6a3-d8e3-4bd0-83ae-66c6885af0ba.png" alt="Nós dois usando óculos escuros no carro com a música alta">
+                    <div class="polaroid-caption">Road trip verão 2023</div>
+                </div>
+                <div class="polaroid-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/98ea9c28-cc46-450c-a9fa-a1bd1db99dbc.png" alt="Nos beijando sob a chuva com um guarda-chuva colorido ao fundo">
+                    <div class="polaroid-caption">Primeiro beijo na chuva</div>
+                </div>
+                <div class="polaroid-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/de8be14d-38da-4519-b431-8f8cac143bfc.png" alt="Você com chapéu de aniversário apagando velas eu gritando parabéns ao lado">
+                    <div class="polaroid-caption">Seu aniversário surpresa</div>
+                </div>
+                <div class="polaroid-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/70f4a96f-36a0-4b15-b1a4-d1da33688eeb.png" alt="Selfie no espelho com eu fazendo pose e você atrás fazendo coração com as mãos">
+                    <div class="polaroid-caption">Dia comum, amor incomum</div>
+                </div>
+                <div class="polaroid-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/85dabddd-2b61-4d35-996f-f8878b1ae1ce.png" alt="Nossas silhuetas contra o pôr do sol na montanha">
+                    <div class="polaroid-caption">Nossa primeira trilha</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Selection Section -->
+    <section class="video-section" id="videos">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>Nossos Vídeos</h2>
+                <p>Momentos que ganham vida quando assistimos juntos</p>
+            </div>
+            
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/14c36a6b-1303-4f90-b70c-87abbe3075ac.png" alt="Thumbnail vídeo da nossa primeira viagem para a praia">
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Férias na Praia</h3>
+                        <p>3 minutos 15 segundos</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/96dbaf3e-43d6-4599-9b25-2aaa0a69f416.png" alt="Thumbnail vídeo montagem do nosso primeiro ano juntos">
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>1 Ano Juntos</h3>
+                        <p>5 minutos 42 segundos</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fe08d3e6-4b53-4d3b-9063-be39ad2d1219.png" alt="Thumbnail vídeo das nossas danças engraçadas na cozinha">
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Noite de Dança</h3>
+                        <p>1 minuto 58 segundos</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/07e8a798-365c-4e4d-b874-65c0cfbe15f1.png" alt="Thumbnail vídeo da nossa participação no concurso de karaokê">
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Desafio de Karaokê</h3>
+                        <p>2 minutos 30 segundos</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/82fae9b2-eed1-4e9f-a689-32ca91ac4670.png" alt="Thumbnail vídeo surpresa de aniversário com nossos amigos">
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Festa Surpresa</h3>
+                        <p>4 minutos 12 segundos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>Nossa Linha do Tempo</h2>
+                <p>Como tudo começou e os momentos que nos trouxeram até aqui</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Janeiro 2022</div>
+                        <h3>Nosso Primeiro Encontro</h3>
+                        <p>Aquele café depois da aula que mudou tudo. Você chegou atrasado e eu já estava quase indo embora.</p>
+                        <div class="timeline-image">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/feaa1705-e185-4eed-a844-34b3c0d77245.png" alt="Mesa de café com duas xícaras e um livro aberto entre elas">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Março 2022</div>
+                        <h3>Primeiro Beijo</h3>
+                        <p>Depois do cinema, no estacionamento, debaixo daquela única luz que funcionava.</p>
+                        <div class="timeline-image">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/03172c89-f2cf-4af9-8a69-5b63b33390f6.png" alt="Cinema à noite com filme de romance no cartaz">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Junho 2022</div>
+                        <h3>Nossa Primeira Viagem</h3>
+                        <p>Três dias na praia, um quarto pequeno, e descobrimos que você ronca quando está muito cansado.</p>
+                        <div class="timeline-image">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/92d8c2d7-5711-4951-a029-78ee41638f9f.png" alt="Praia deserta ao pôr do sol com uma toalha e duas cadeiras na areia">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Dezembro 2022</div>
+                        <h3>Primeiro Natal Juntos</h3>
+                        <p>Você me ensinou a fazer sua receita especial de panetone e quase colocamos fogo na cozinha.</p>
+                        <div class="timeline-image">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8cde6fe8-f975-4667-927c-46541ce3dbcd.png" alt="Árvore de natal decorada e mesa posta com panetones caseiros">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Maio 2023</div>
+                        <h3>Nosso Primeiro Apartamento</h3>
+                        <p>Um lugar pequeno, mas cheio de amor. Ainda brigamos sobre como dobrar as toalhas.</p>
+                        <div class="timeline-image">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f783169f-764a-4442-a570-8dcc936d7367.png" alt="Porta de entrada do apartamento com chaves na fechadura e caixas de mudança">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Atual</div>
+                        <h3>Continuamos Escrevendo</h3>
+                        <p>Nosso livro ainda tem muitas páginas em branco para preencher juntos.</p>
+                        <div class="timeline-image">
+                            <img src="1111.jpg" alt="Caderno aberto com uma caneta ao lado e fotos coladas nas páginas">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorite Movies & Books Section -->
+    <section class="favorites-section" id="favorites">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>Nossos Favoritos</h2>
+                <p>Filmes, livros e histórias que nos marcaram juntos</p>
+            </div>
+            
+            <div class="favorites-tabs">
+                <button class="tab-btn active" data-tab="movies">Filmes</button>
+                <button class="tab-btn" data-tab="books">Livros</button>
+            </div>
+            
+            <div class="tab-content active" id="movies-tab">
+                <div class="movies-grid">
+                    <div class="movie-card">
+                        <div class="movie-poster">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3dfecec8-1510-4a9a-b2fe-c2712395e9d3.png" alt="Poster do filme A Culpa é das Estrelas com dois adolescentes olhando um para o outro">
+                        </div>
+                        <div class="movie-info">
+                            <h3>A Culpa é das Estrelas</h3>
+                            <p>Nosso primeiro filme chorado juntos no sofá</p>
+                        </div>
+                    </div>
+                    <div class="movie-card">
+                        <div class="movie-poster">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5b7961a9-faeb-4e98-ba32-810d91647994.png" alt="Poster do filme Como Eu Era Antes de Você com casal em cadeira de rodas">
+                        </div>
+                        <div class="movie-info">
+                            <h3>Como Eu Era Antes de Você</h3>
+                            <p>Aquele que nos fez discutir por dias</p>
+                        </div>
+                    </div>
+                    <div class="movie-card">
+                        <div class="movie-poster">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e9f6b690-78d2-414d-93a7-edd1c7151a60.png" alt="Poster do filme Para Todos os Garotos que Já Amei com garota segurando cartas">
+                        </div>
+                        <div class="movie-info">
+                            <h3>Para Todos os Garotos</h3>
+                            <p>Nosso guilty pleasure de Netflix</p>
+                        </div>
+                    </div>
+                    <div class="movie-card">
+                        <div class="movie-poster">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/63aa9b75-a944-46e5-bc91-dc057c1f268b.png" alt="Poster do filme Como Treinar Seu Dragão com adolescente e dragão voando">
+                        </div>
+                        <div class="movie-info">
+                            <h3>Como Treinar Seu Dragão</h3>
+                            <p>Seu filme de infância que me apresentou</p>
+                        </div>
+                    </div>
+                    <div class="movie-card">
+                        <div class="movie-poster">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3ec4bb8f-781a-4622-bad3-a17c9a1e9a61.png" alt="Poster do filme O Lado Bom da Vida com casal dançando em rua vazia">
+                        </div>
+                        <div class="movie-info">
+                            <h3>O Lado Bom da Vida</h3>
+                            <p>Me fez entender você melhor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="books-tab">
+                <div class="books-grid">
+                    <div class="book-card">
+                        <div class="book-cover">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9353e492-b930-4400-827c-b8a959f2ffeb.png" alt="Capa do livro A Seleção com vestido de princesa em fundo azul">
+                        </div>
+                        <div class="book-info">
+                            <h3>A Seleção</h3>
+                            <p>O livro que você me colocou pra ler</p>
+                        </div>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/753db5df-5569-429e-9d20-e9755a9be41d.png" alt="Capa do livro Extraordinário com rosto de criança desenhado">
+                        </div>
+                        <div class="book-info">
+                            <h3>Extraordinário</h3>
+                            <p>Limos juntos, capítulo por capítulo</p>
+                        </div>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0e70ece2-ba31-415d-bda7-a47298a813f5.png" alt="Capa do livro Amor e Gelato com foto de sorvete e paisagem italiana">
+                        </div>
+                        <div class="book-info">
+                            <h3>Amor e Gelato</h3>
+                            <p>Sua recomendação que virou nossa história</p>
+                        </div>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2a06ad1d-9eac-4e67-920f-30655f13ebe2.png" alt="Capa do livro Diário de Uma Paixão com casal abraçado na praia">
+                        </div>
+                        <div class="book-info">
+                            <h3>Diário de Uma Paixão</h3>
+                            <p>Me fez escrever cartas de amor para você</p>
+                        </div>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3b861d06-146d-46e7-8d2b-7a0db3f39884.png" alt="Capa do livro Uma Dobra no Tempo com ilustração futurista colorida">
+                        </div>
+                        <div class="book-info">
+                            <h3>Uma Dobra no Tempo</h3>
+                            <p>Nosso livro de cabeceira nas viagens</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loop Video Section -->
+    <section class="loop-videos-section">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>Vídeos em Loop</h2>
+                <p>Pequenos momentos que poderíamos assistir infinitamente</p>
+            </div>
+            
+            <div class="video-loop-container">
+                <div class="video-loop-item">
+                    <video autoplay loop muted playsinline>
+                        <source src="video.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <h3>Dia no Parque</h3>
+                        <p>Sorrindo e aproveitando a natureza juntos</p>
+                    </div>
+                </div>
+                <div class="video-loop-item">
+                    <video autoplay loop muted playsinline>
+                        <source src="video.25.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <h3>Praia ao Por do Sol</h3>
+                        <p>Caminhando de mãos dadas na areia</p>
+                    </div>
+                </div>
+                <div class="video-loop-item">
+                    <video autoplay loop muted playsinline>
+                        <source src="video.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <h3>Banho no Mar</h3>
+                        <p>Brilhando como duas sereias na água</p>
+                    </div>
+                </div>
+                <div class="video-loop-item">
+                    <video autoplay loop muted playsinline>
+                        <source src="video.25.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <h3>Nossa Dança</h3>
+                        <p>Rindo e dançando sem preocupações</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Nosso Amor</div>
+            
+            <div class="footer-links">
+                <a href="#home">Início</a>
+                <a href="#music">Músicas</a>
+                <a href="#gallery">Galeria</a>
+                <a href="#videos">Vídeos</a>
+                <a href="#timeline">Linha do Tempo</a>
+                <a href="#favorites">Favoritos</a>
+            </div>
+            
+            <div class="social-icons">
+                <a href="#"><span>F</span></a>
+                <a href="#"><span>I</span></a>
+                <a href="#"><span>T</span></a>
+                <a href="#"><span>Y</span></a>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Nosso Amor. Todos os direitos reservados.</p>
+                <p>Criado com ❤️ por nós dois</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#nav-menu li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Music Player
+        const audio = document.getElementById('audio-player');
+        const progress = document.getElementById('progress');
+        const progressContainer = document.getElementById('progress-container');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationEl = document.getElementById('duration');
+        const playBtn = document.getElementById('play-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        // Songs
+        const songs = [
+            {
+                title: 'Música do Nosso Amor',
+                artist: 'Artista Favorito',
+                src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+                cover: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bfb4ce1d-3301-4f03-8243-d04b00dd09e0.png'
+            },
+            {
+                title: 'Nossa Canção',
+                artist: 'Grupo Musical',
+                src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+                cover: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/aaa13e6a-6cb2-48f3-9c5d-3730041c6dbd.png'
+            },
+            {
+                title: 'Som da Minha Vida',
+                artist: 'Cantor Romântico',
+                src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3', 
+                cover: 'https://placehold.co/400x400'
+            }
+        ];
+
+        let isPlaying = false;
+        let songIndex = 0;
+
+        // Play song
+        function playSong() {
+            isPlaying = true;
+            playBtn.textContent = '❚❚';
+            audio.play();
+        }
+
+        // Pause song
+        function pauseSong() {
+            isPlaying = false;
+            playBtn.textContent = '▶';
+            audio.pause();
+        }
+
+        // Update song info
+        function loadSong(song) {
+            document.querySelector('.song-info h3').textContent = song.title;
+            document.querySelector('.song-info p').textContent = song.artist;
+            document.querySelector('.song-info img').src = song.cover;
+            audio.src = song.src;
+        }
+
+        // Previous song
+        function prevSong() {
+            songIndex--;
+            if (songIndex < 0) {
+                songIndex = songs.length - 1;
+            }
+            loadSong(songs[songIndex]);
+            playSong();
+        }
+
+        // Next song
+        function nextSong() {
+            songIndex++;
+            if (songIndex > songs.length - 1) {
+                songIndex = 0;
+            }
+            loadSong(songs[songIndex]);
+            playSong();
+        }
+
+        // Update progress bar
+        function updateProgress(e) {
+            const { duration, currentTime } = e.srcElement;
+            const progressPercent = (currentTime / duration) * 100;
+            progress.style.width = `${progressPercent}%`;
+            
+            // Calculate display for duration
+            const durationMinutes = Math.floor(duration / 60);
+            let durationSeconds = Math.floor(duration % 60);
+            if (durationSeconds < 10) {
+                durationSeconds = `0${durationSeconds}`;
+            }
+            
+            // Avoid NaN
+            if (durationSeconds) {
+                durationEl.textContent = `${durationMinutes}:${durationSeconds}`;
+            }
+            
+            // Calculate display for current time
+            const currentMinutes = Math.floor(currentTime / 60);
+            let currentSeconds = Math.floor(currentTime % 60);
+            if (currentSeconds < 10) {
+                currentSeconds = `0${currentSeconds}`;
+            }
+            currentTimeEl.textContent = `${currentMinutes}:${currentSeconds}`;
+        }
+
+        // Set progress bar
+        function setProgress(e) {
+            const width = this.clientWidth;
+            const clickX = e.offsetX;
+            const { duration } = audio;
+            audio.currentTime = (clickX / width) * duration;
+        }
+
+        // Event listeners
+        playBtn.addEventListener('click', () => {
+            isPlaying ? pauseSong() : playSong();
+        });
+
+        prevBtn.addEventListener('click', prevSong);
+        nextBtn.addEventListener('click', nextSong);
+
+        audio.addEventListener('timeupdate', updateProgress);
+        progressContainer.addEventListener('click', setProgress);
+        audio.addEventListener('ended', nextSong);
+
+        // Load first song
+        loadSong(songs[songIndex]);
+
+        // Carousel Functionality
+        const carouselInner = document.getElementById('carousel-inner');
+        const prevCarouselBtn = document.getElementById('prev-carousel-btn');
+        const nextCarouselBtn = document.getElementById('next-carousel-btn');
+        const carouselIndicators = document.getElementById('carousel-indicators');
+        let currentIndex = 0;
+
+        // Create indicators
+        for (let i = 0; i < carouselInner.children.length; i++) {
+            const indicator = document.createElement('button');
+            indicator.addEventListener('click', () => {
+                goToSlide(i);
+            });
+            carouselIndicators.appendChild(indicator);
+        }
+
+        // Update indicators
+        function updateIndicators() {
+            const indicators = carouselIndicators.querySelectorAll('button');
+            indicators.forEach((indicator, index) => {
+                if (index === currentIndex) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        // Go to specific slide
+        function goToSlide(index) {
+            currentIndex = index;
+            carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+            updateIndicators();
+        }
+
+        // Next slide
+        function nextSlide() {
+            if (currentIndex < carouselInner.children.length - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0;
+            }
+            carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+            updateIndicators();
+        }
+
+        // Previous slide
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+            } else {
+                currentIndex = carouselInner.children.length - 1;
+            }
+            carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+            updateIndicators();
+        }
+
+        // Event listeners
+        nextCarouselBtn.addEventListener('click', nextSlide);
+        prevCarouselBtn.addEventListener('click', prevSlide);
+
+        // Auto slide
+        let slideInterval = setInterval(nextSlide, 5000);
+
+        // Pause on hover
+        carouselInner.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+
+        carouselInner.addEventListener('mouseleave', () => {
+            slideInterval = setInterval(nextSlide, 5000);
+        });
+
+        // Initialize
+        updateIndicators();
+
+        // Tab Functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                btn.classList.add('active');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
